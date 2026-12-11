@@ -83,16 +83,23 @@ p
   table.table.is-bordered.is-striped.is-narrow.is-hoverable
     thead
       tr
-        th[scope="cols"]
+        th[scope="cols" style="width: 5%;"]
+          | No.
+        th[scope="cols" style="width: 25%;"]
           | Case Name
-        th.long[scope="cols"]
+        th[scope="cols" style="width: 10%; white-space: nowrap;"]
+          | Time
+        th.long[scope="cols" style="width: 60%;"]
           | Case Description
     tbody
-      - @data_for_test_reports[:slow_time_test_cases].each do |s|
+      - @data_for_test_reports[:slow_time_test_cases].each.with_index(1) do |s, i|
         - base_url = s.github_url
         - file_path = s.file_path
         tr
-          td
+          td = i
+          td[style="overflow-wrap: anywhere;"]
             = link_to s.case_name, base_url << file_path, target: '_blank'
+          td
+            = "#{s.elapsed_time.round(1)}s"
           td.long
             = s.case_description
