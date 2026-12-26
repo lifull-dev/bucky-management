@@ -73,11 +73,11 @@ class TestReportsController < ApplicationController
   def set_var_for_render
     @select_option = { Unchecked: '', OK: 1, Degradation: 2, 'Fix test script': 3, Checking: 4 }
     @job = Job.find(@job_id)
+    @suite_data = Job.join_with_suites([@job_id]).first
     @data_for_test_reports = TestCaseResult.get_data_for_test_reports_page(@job_id, @round)
   end
 
   def set_var_for_show
-    @suite_data = Job.join_with_suites([@job_id]).first
     set_var_for_render
     gon.passed_count = @data_for_test_reports[:stack_passed_counts]
     gon.failed_count = @data_for_test_reports[:failed_count]
