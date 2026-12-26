@@ -1,4 +1,4 @@
-FROM ruby:3.0.7
+FROM ruby:3.4.13
 
 RUN apt-get update && \
     apt-get install -y \
@@ -7,7 +7,7 @@ RUN apt-get update && \
       default-mysql-client \
       && rm -rf /var/lib/apt/lists/*
 
-RUN gem install bundler -v 2.2.33
+RUN gem install bundler -v 2.5.17
 
 RUN mkdir /app
 WORKDIR /app

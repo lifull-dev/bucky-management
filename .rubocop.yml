@@ -12,7 +12,7 @@ AllCops:
     - 'node_modules/**/*'
     - 'tmp/**/*'
     - 'vendor/**/*'
-  TargetRubyVersion: 3.0
+  TargetRubyVersion: 3.4
 
 # allow method prefix start with "set_" and "get_"
 Naming/AccessorMethodName:
@@ -25,6 +25,10 @@ Style/AsciiComments:
 #  allow missing top-level documentation comment of class
 Style/Documentation:
   Enabled: false
+
+# Ruby 3.1+ hash shorthand (`{ x: }`) is allowed, but not enforced on existing code
+Style/HashSyntax:
+  EnforcedShorthandSyntax: either
 
 Style/FrozenStringLiteralComment:
   EnforcedStyle: always
