@@ -40,6 +40,15 @@ RSpec.describe 'TestReports', type: :request do # rubocop:disable Metrics/BlockL
     end
   end
 
+  describe 'GET /test_reports/:id/round/:round' do
+    it '更新フォームの送信先が、更新用のURLになっていること' do
+      get "/test_reports/#{job.id}/round/1"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(%(action="/test_reports/result/#{failed_result.id}"))
+    end
+  end
+
   describe 'GET /test_reports/:id (JSポーリング)' do
     it '10秒以内に更新があれば、詳細テーブルが返ること' do
       get "/test_reports/#{job.id}", xhr: true
