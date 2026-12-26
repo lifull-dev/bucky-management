@@ -11,7 +11,8 @@ permissions:
 jobs:
   rails-best-practices:
     name: Rails Best Practices
-    runs-on: ubuntu-latest
+    # debase 0.2.4.1 does not compile with the newer GCC on ubuntu-26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4.4.0
 
@@ -22,9 +23,9 @@ jobs:
       - uses: actions/cache@v4.3.0
         with:
           path: vendor/bundle
-          key: ${{ runner.os }}-rails-best-practices-${{ hashFiles('Gemfile.lock') }}
+          key: ubuntu-24.04-rails-best-practices-${{ hashFiles('Gemfile.lock') }}
           restore-keys: |
-            ${{ runner.os }}-rails-best-practices-
+            ubuntu-24.04-rails-best-practices-
 
       - name: Install dependencies
         run: |
@@ -43,7 +44,8 @@ jobs:
 
   rubocop:
     name: RuboCop
-    runs-on: ubuntu-latest
+    # debase 0.2.4.1 does not compile with the newer GCC on ubuntu-26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4.4.0
 
@@ -54,9 +56,9 @@ jobs:
       - uses: actions/cache@v4.3.0
         with:
           path: vendor/bundle
-          key: ${{ runner.os }}-rubocop-${{ hashFiles('Gemfile.lock') }}
+          key: ubuntu-24.04-rubocop-${{ hashFiles('Gemfile.lock') }}
           restore-keys: |
-            ${{ runner.os }}-rubocop-
+            ubuntu-24.04-rubocop-
 
       - name: Install dependencies
         run: |
