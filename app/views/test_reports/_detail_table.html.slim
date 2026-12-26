@@ -21,7 +21,7 @@
       - data_for_test_reports[:failed_test_cases].each do |ftc|
         - base_url = ftc.github_url
         - file_path = ftc.file_path
-        - bucky_url = request.original_url
+        - bucky_url = "#{test_report_url(job)}/round/#{round}"
         - body = CGI::escape("## Device\n#{suite_data.device}\n\n## URL\n#{bucky_url}")
         - issue_path = "/issues/new?title=#{ftc.case_name}&body=#{body}&labels=maint"
         tr

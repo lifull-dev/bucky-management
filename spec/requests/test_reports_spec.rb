@@ -18,7 +18,7 @@ RSpec.describe 'TestReports', type: :request do # rubocop:disable Metrics/BlockL
       error_title: 'error title', error_message: 'error message'
     )
   end
-  let(:issue_body_with_device) { CGI.escape("## Device\npc\n") }
+  let(:issue_body) { CGI.escape("## Device\npc\n\n## URL\nhttp://www.example.com/test_reports/#{job.id}/round/1") }
 
   describe 'POST /test_reports/result/:result_id' do
     it '失敗ケースがあるroundでも、更新後の詳細テーブルが返ること' do
@@ -26,8 +26,17 @@ RSpec.describe 'TestReports', type: :request do # rubocop:disable Metrics/BlockL
            params: { job_id: job.id, round: 1, check_status: 1, check_comment: 'checked' }, xhr: true
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include('case_a', issue_body_with_device)
+      expect(response.body).to include('case_a', issue_body)
       expect(failed_result.reload).to have_attributes(check_status: 1, check_comment: 'checked')
+    end
+  end
+
+  describe 'GET /test_reports/:id' do
+    it 'create_issueリンクの本文に、表示中のroundのレポートURLが入ること' do
+      get "/test_reports/#{job.id}"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(issue_body)
     end
   end
 
@@ -36,7 +45,7 @@ RSpec.describe 'TestReports', type: :request do # rubocop:disable Metrics/BlockL
       get "/test_reports/#{job.id}", xhr: true
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include('case_a', issue_body_with_device)
+      expect(response.body).to include('case_a', issue_body)
     end
 
     it '10秒以内に更新がなければ、空のレスポンスが返ること' do
