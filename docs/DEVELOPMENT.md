@@ -11,8 +11,9 @@ This guide provides detailed instructions for setting up and running Bucky-Manag
 ## Architecture Changes
 
 ### Ruby & Dependencies
-- **Ruby**: 3.0.0 → 3.0.7 (Debian Bullseye, EOL対応)
-- **Bundler**: 2.2.33 (Gemfile.lock互換性)
+- **Ruby**: 3.0.7 → 3.4.13 (Debian Trixie, EOL対応)
+- **Rails**: 7.0.0 → 7.2.4 (Ruby 3.4対応)
+- **Bundler**: 2.5.17 (Gemfile.lock互換性)
 - **MySQL**: 5.7.39 (Intel) / 8.0 (Apple Silicon)
 
 ### Platform Support
@@ -185,7 +186,7 @@ export SECRET_KEY_BASE=$(docker exec -it bm-app rake secret)
 ## CI/CD
 
 ### CircleCI Configuration
-- Ruby 3.0.7 image: `cimg/ruby:3.0.7-node`
+- Ruby 3.4.13 image: `cimg/ruby:3.4.13-node`
 - Bundler config: `bundle config set --local path 'vendor/bundle'`
 - Cache key: `Gemfile.lock` checksum
 
@@ -198,4 +199,4 @@ export SECRET_KEY_BASE=$(docker exec -it bm-app rake secret)
 
 - [Bucky-core](https://github.com/lifull-dev/bucky-core) - Test execution framework
 - [Docker Compose Documentation](https://docs.docker.com/compose/)
-- [Rails 7.0 Documentation](https://guides.rubyonrails.org/v7.0/)
+- [Rails 7.2 Documentation](https://guides.rubyonrails.org/v7.2/)

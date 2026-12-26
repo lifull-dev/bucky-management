@@ -2,17 +2,20 @@ version: 2.1
 jobs:
   rails_best_practices:
     docker:
-      - image: cimg/ruby:3.0.7-node
+      - image: cimg/ruby:3.4.13-node
     steps:
       - checkout
       - restore_cache:
           key: rails-demo-{{ checksum "Gemfile.lock" }}
       - run:
           name: Install dependencies
+          # Limit parallel native extension builds, which run out of memory (4GB) on a cold cache
+          environment:
+            MAKEFLAGS: -j2
           command: |
             bundle config set --local path 'vendor/bundle'
             bundle config set --local with 'test'
-            bundle install
+            bundle install --jobs=2
       - save_cache:
           key: rails-demo-{{ checksum "Gemfile.lock" }}
           paths:
@@ -22,7 +25,7 @@ jobs:
           path: rails_best_practices_output.html
   rubocop:
     docker:
-      - image: cimg/ruby:3.0.7-node
+      - image: cimg/ruby:3.4.13-node
     steps:
       - checkout
       - restore_cache:
@@ -31,10 +34,13 @@ jobs:
             - rubocop-
       - run:
           name: Install dependencies
+          # Limit parallel native extension builds, which run out of memory (4GB) on a cold cache
+          environment:
+            MAKEFLAGS: -j2
           command: |
             bundle config set --local path 'vendor/bundle'
             bundle config set --local with 'development test'
-            bundle install --jobs=4 --retry=3
+            bundle install --jobs=2 --retry=3
       - save_cache:
           key: rubocop-{{ checksum "Gemfile.lock" }}
           paths:

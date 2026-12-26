@@ -26,7 +26,7 @@ RemoveTrailingWhitespaceCheck: { }
 RemoveUnusedMethodsInControllersCheck: { except_methods: [] }
 RemoveUnusedMethodsInHelpersCheck: { except_methods: [] }
 RemoveUnusedMethodsInModelsCheck: { except_methods: [
-  Job#ransackable_associations, TestCase#ransackable_associations, TestCaseLabel#ransackable_associations, TestCaseResult#ransackable_associations
+  Job#ransackable_associations, TestCase#ransackable_associations, TestCaseLabel#ransackable_associations, TestCaseResult#ransackable_associations, TestSuite#ransackable_associations
   ] }
 ReplaceComplexCreationWithFactoryMethodCheck: { attribute_assignment_count: 2 }
 ReplaceInstanceVariableWithLocalVariableCheck: { }

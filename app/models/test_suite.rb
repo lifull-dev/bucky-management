@@ -20,4 +20,9 @@ class TestSuite < ApplicationRecord
   def self.ransackable_attributes(_auth_object = nil)
     ['id']
   end
+
+  # ransack 6 raises unless this is defined, even when no association is searched
+  def self.ransackable_associations(_auth_object = nil)
+    []
+  end
 end
